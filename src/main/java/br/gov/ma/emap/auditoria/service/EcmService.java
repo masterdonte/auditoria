@@ -65,7 +65,7 @@ public class EcmService {
         YearMonth competencia = YearMonth.of(campanha.getCompetencia() / 100,campanha.getCompetencia() % 100);
 
         LocalDate dataInicio = competencia.atDay(1);
-        LocalDate dataFim = competencia.atEndOfMonth().plusDays(60);
+        LocalDate dataFim = competencia.atEndOfMonth().plusDays(180);
 
         Map<Long, List<AuditoriaAuditor>> porAuditor = vinculos.stream().collect(Collectors.groupingBy(
         vinculo -> vinculo.getAuditor().getEcmUserId()
