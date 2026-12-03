@@ -89,7 +89,7 @@ public class EcmService {
 
     public void adicionarAuditor(Campanha campanha, Auditoria auditoria, Usuario auditor) {
         YearMonth competencia = YearMonth.of(campanha.getCompetencia() / 100,campanha.getCompetencia() % 100);
-        LocalDate dataPrazo = competencia.atEndOfMonth().plusDays(60);
+        LocalDate dataPrazo = competencia.atEndOfMonth().plusDays(180);
         EcmAddAuditorRequest request = new EcmAddAuditorRequest(
                 "ADD_AUDITOR",
                 campanha.getEcmCodAudit(),
