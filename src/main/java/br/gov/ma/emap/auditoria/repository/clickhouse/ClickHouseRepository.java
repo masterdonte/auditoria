@@ -41,9 +41,9 @@ public class ClickHouseRepository {
                 FROM FINANCEIRO_SILVER.PAGAMENTOS A
                 INNER JOIN PROCESSOS_SILVER.PROCESSOS B ON B.DOC_NUMERO = A.NR_PROCESSO AND B.TIPO_PROCESSO = 'PROCESSO'
                 INNER JOIN PROCESSOS_SILVER.DEPARTAMENTOS C ON C.COD = B.COD_DEPARTAMENTO_CADASTRO AND C.COD_DIRETORIA IS NOT NULL              \s
-                WHERE A.DATA_BAIXA >= ? AND A.DATA_BAIXA < ? AND ifNull(CLASSIFICACAO, '') <> 'Passagens/Diárias'
+                WHERE A.DATA_BAIXA >= ? AND A.DATA_BAIXA < ? AND ifNull(CLASSIFICACAO, '') NOT IN ('Passagens/Diárias', 'Fundo Fixo')
                 GROUP BY B.COD_DOCUMENTO, A.NR_PROCESSO, A.CONTRATO, B.DOC_NOME, A.DATA_BAIXA, A.CLASSIFICACAO, C.NOME, C.DIRETORIA               \s
-                ORDER BY A.DATA_BAIXA DESC                
+                ORDER BY A.DATA_BAIXA DESC
                 """;
 
         LocalDateTime inicio = competencia.atDay(1).atStartOfDay();
